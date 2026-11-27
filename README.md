@@ -4,11 +4,6 @@
 
 The plugin **measures and displays. It does not rate.** Files are only read, never changed.
 
-- Version: **1.12.1**
-- Platforms: Total Commander 32 and 64 bit, Windows 7 or later
-- Licence: MIT
-- Author: Native2904
-
 ---
 
 ## Contents
