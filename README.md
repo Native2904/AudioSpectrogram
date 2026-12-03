@@ -4,10 +4,7 @@
 
 The plugin **measures and displays. It does not rate.** Files are only read, never changed.
 
-- Version: **1.13.0**
-- Platforms: Total Commander 32 and 64 bit, Windows 7 or later
-- Licence: MIT
-- Author: Native2904
+<img width="1920" height="988" alt="09 Four Women" src="https://github.com/user-attachments/assets/0de3e1da-3c12-4e50-8b51-9d1c242bc41b" />
 
 ---
 
