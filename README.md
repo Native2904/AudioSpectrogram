@@ -4,12 +4,18 @@
 
 The plugin **measures and displays. It does not rate.** Files are only read, never changed.
 
+- Version: **1.13.0**
+- Platforms: Total Commander 32 and 64 bit, Windows 7 or later
+- Licence: MIT
+- Author: Native2904
+
 ---
 
 ## Contents
 
 - [Features](#features)
 - [Installation](#installation)
+- [Window](#window)
 - [Keys and mouse](#keys-and-mouse)
 - [Views](#views)
 - [Measurements](#measurements)
@@ -37,7 +43,8 @@ The plugin **measures and displays. It does not rate.** Files are only read, nev
 - **Tags** (title, artist, album, year, track, genre, comment, encoder) read by built-in readers for all formats
 - **Folder log** as CSV table or readable text report with album DR
 - **DSD** (DSF, DFF) with its own decoder; levels measured in the hearing band
-- **Seven colour schemes**, light and dark mode, text size 100–200 %
+- **Window layout**: tab bar with a drop-down list of shortcuts, side column with cursor values and zoom buttons, tag bar, measurement bars with fixed scales, status line; every part can be hidden
+- **Seven colour schemes**, light and dark mode, selectable accent colour, text size 100–200 %
 - **Cache** for measurements, so files open instantly the second time
 - Language file for the plugin texts (English and German included)
 
@@ -48,6 +55,23 @@ Open the ZIP in Total Commander and confirm the installation.
 When updating from a version before 1.5.0, add `| EXT="DSF" | EXT="DFF"` to the detect string in `wincmd.ini` (see [Detect string](#detect-string)); Total Commander keeps the old string.
 
 Updating from 1.0.0: the plugin was renamed from *AudioSpectogram* to *AudioSpectrogram*. Total Commander treats it as a new plugin. Remove the old one under Configuration → Plugins → Lister and delete its folder. The old cache `%LOCALAPPDATA%\AudioSpectogram` can be deleted as well.
+
+## Window
+
+| Part | Content |
+|---|---|
+| Tab bar (top) | Spectrogram, Average spectrum, Third-octave bands, Measurement table (click switches the view); Compare (click switches on / off); right: **Shortcuts**, a drop-down list of all keys and mouse actions |
+| Header | File name, followed by the format |
+| Side column | Right of the spectrogram. Cursor: T = time, F = frequency, L = level at the mouse (in comparison one level per file). Zoom: − / factor / + for time and frequency, Reset. Right click → "Side column" (`[View] SideColumn`) |
+| Tag bar | Below the playback bar: title, artist, album, year, track, genre (only fields that are present) |
+| Measurements | Four groups; values with a fixed scale have a bar with ticks at 0 / 25 / 50 / 75 / 100 % |
+| Status line (bottom) | Left: decoder, FFT size, Hz per bin, overlap, time per image column. Right: zoom factor (spectrogram) or values of the measuring cursor. Right click → "Status bar" (`[View] StatusBar`) |
+
+Scales of the bars: sample peak, true peak, RMS −60 … 0 dB; above 24 kHz −120 … 0 dB; crest factor 0 … 30 dB; loudness −60 … 0 LUFS; loudness range and DR 0 … 20; HF gaps and HF gap changes 0 … 100 %; correlation −1 … +1.
+
+**Accent colour**: right click → "Accent colour…" opens the Windows colour dialog; default #E34234 (first custom colour in the dialog). Used for the active tab, play button, switched-on buttons, measuring cursor, loop A-B and bars (`[View] Accent`).
+
+Numbers are shown in Bahnschrift (Windows 10 and later), otherwise in the system font. If the window gets too small, the tag bar is left out first, then the measurements.
 
 ## Keys and mouse
 
@@ -77,7 +101,7 @@ Updating from 1.0.0: the plugin was renamed from *AudioSpectogram* to *AudioSpec
 
 The listening aids change only the sound, never measurements or the image, and last until Lister closes.
 
-The values of the measuring cursor appear at the top right and in a box next to the mouse pointer (right click → "Values at pointer"). The box uses the colours of the Total Commander tooltips (Configuration → Colours → Tooltip window, dark mode separately), otherwise those of the plugin.
+The values of the measuring cursor appear in the side column (without side column: in the status line) and in a box next to the mouse pointer (right click → "Values at pointer"). The box uses the colours of the Total Commander tooltips (Configuration → Colours → Tooltip window, dark mode separately), otherwise those of the plugin.
 
 ## Views
 
@@ -86,9 +110,9 @@ The values of the measuring cursor appear at the top right and in a box next to 
 - **Third-octave bands**: the average spectrum summed in 1/3-octave bands (IEC 61260). A full-scale sine reads 0 dB in its band.
 - **Measurement table**: all values; in comparison one column per file, and "Mark differences" shows differing values in bold.
 
-**Measuring cursor**: move the mouse over the chart; time, frequency and level appear at top right.
+**Measuring cursor**: move the mouse over the chart; time, frequency and level appear in the side column or the status line.
 
-**Status line**: decoder, FFT size, Hz per bin, overlap of the FFT windows and time per image column. While zoomed, a larger FFT may be used; the status line shows the size in use.
+**Status line** (bottom): decoder, FFT size, Hz per bin, overlap of the FFT windows and time per image column. While zoomed, a larger FFT may be used; the status line shows the size in use.
 
 **Playback bar**: below the time axis or above the chart. Position, size (100–200 %) and weight (light, semibold, bold) are set in the settings. Volume only gets quieter; 100 % is the original level. Only the sound changes, never a measurement.
 
@@ -125,7 +149,7 @@ Spectrum basis: FFT 2048, Hann window. A full-scale sine on a bin frequency read
 
 ## Tags
 
-Entries stored in the file, not measured. Shown as a fifth group below "Stereo" and in the table view; right click → "Tags" switches them on and off (`[View] ShowTags`). The measurement panel lists the fields that are present; in a small window the tags are left out first.
+Entries stored in the file, not measured. Shown in the tag bar above the measurements (title, artist, album, year, track, genre; only fields that are present) and as a group in the table view; right click → "Tags" switches them on and off (`[View] ShowTags`). Without tags the bar is left out; in a small window it is left out first.
 
 | Field | Source |
 |---|---|
@@ -212,7 +236,7 @@ Right click → Settings: playback, playback bar, language, text size, colour sc
 |---|---|
 | `[General]` | ClickToPlay, Language, LogFormat |
 | `[Player]` | Volume, Loop, AutoPlay, BarPosition, BarSize, BarWeight, SkipSeconds, LoopCount |
-| `[View]` | Mode, SplitChannels, LogFrequency, ShowMeasurements, ShowTags, CursorTooltip, ButtonTooltips, MarkDifferences, ColourScheme, TextSize |
+| `[View]` | Mode, SplitChannels, LogFrequency, ShowMeasurements, ShowTags, CursorTooltip, ButtonTooltips, SideColumn, StatusBar, Accent, MarkDifferences, ColourScheme, TextSize |
 | `[Cache]` | Enabled, MaxSizeMB, Path |
 
 The cache holds format data, measurements and the average spectrum, about 13 KB per file, in `%LOCALAPPDATA%\AudioSpectrogram\Cache`. A file that changes (size or date) is measured again.
@@ -252,6 +276,9 @@ debug_build.bat    same, but the plugin writes AudioSpectrogram_debug.log (outpu
 The Opus sources in `src\third_party\opus` are the unchanged files of release 1.5.2 (https://opus-codec.org, tag v1.5.2); `config.h`, `sources.rsp` and `objects.rsp` were added for this build.
 
 ## Version history
+
+**1.13.0**
+- New window layout: tab bar with a drop-down list of shortcuts, side column (cursor T / F / L, zoom buttons for time and frequency), tag bar, measurement bars with fixed scales, status line at the bottom, selectable accent colour (default #E34234), numbers in Bahnschrift
 
 **1.12.1**
 - DSD: decoding and level filter about twice as fast (symmetric filters fold coefficient pairs; same output)
