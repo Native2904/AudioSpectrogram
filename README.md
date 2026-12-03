@@ -4,7 +4,8 @@
 
 The plugin **measures and displays. It does not rate.** Files are only read, never changed.
 
-<img width="1920" height="988" alt="09 Four Women" src="https://github.com/user-attachments/assets/0de3e1da-3c12-4e50-8b51-9d1c242bc41b" />
+<img width="1920" height="1015" alt="2026-12-03_173920" src="https://github.com/user-attachments/assets/4f99a83c-498c-4033-a8b1-a37d914e1274" />
+
 
 ---
 
